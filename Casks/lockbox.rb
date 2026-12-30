@@ -36,8 +36,7 @@ cask "lockbox" do
 
   postflight_steps do
     on_macos do
-      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/lockbox"]
-      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/lockboxd"]
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "lockbox", "lockboxd"], chdir: ".", must_succeed: false
     end
   end
 
